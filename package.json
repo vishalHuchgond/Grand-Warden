@@ -1,0 +1,25 @@
+{
+  "name": "grand_warden",
+  "version": "1.0.0",
+  "description": "",
+  "main": "index.js",
+  "scripts": {
+    "dev": "concurrently \"npm run server\" \"wait-on http://localhost:5000 && npm run client\"",
+    "start:full": "(if exist client\\dist rd /s /q client\\dist) && npm run build --prefix client && npm run server",
+    "client": "npm run dev --prefix client",
+    "server": "npm run dev --prefix server",
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "devDependencies": {
+    "concurrently": "^9.2.1",
+    "wait-on": "^9.0.4"
+  },
+  "dependencies": {
+    "axios": "^1.15.0",
+    "socket.io-client": "^4.8.3"
+  }
+}
